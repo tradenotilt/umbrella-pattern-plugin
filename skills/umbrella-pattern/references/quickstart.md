@@ -53,36 +53,22 @@ tags: [crm, sales]
 | [[integrations/crm\|CRM Integration]] | active | high | @team | crm, sales |
 ```
 
-## Шаг 6. Создай Creator (опционально)
+## Шаг 6. Создай обязательный Creator
 
-Минимальный Creator — bash-скрипт:
+Creator обязателен: создай `integrations/creator/SKILL.md` по шаблону
+`references/templates/creator-skill/SKILL.md.tpl` (путь относительно `references/` —
+`templates/creator-skill/SKILL.md.tpl`). Внутри зонтика это `creator/SKILL.md`.
 
-```bash
-#!/usr/bin/env bash
-# creator-integration.sh — скаффолд новой integration
-NAME=$1
-DIR="integrations"
-FILE="$DIR/$NAME.md"
+Подставь `%%ENTITY_NAME_UPPER%%` → `INTEGRATIONS`, `%%EntityName%%` → `Integration`,
+`%%entity_name%%` → `integration`, `%%topic_dir%%` → `integrations/`,
+`%%entity_dir%%` → `integrations/`. Здесь документы зонтика и сущности лежат
+в одной папке; если сущности вынесены в подпапку, укажи её только в `%%entity_dir%%`.
+Поле `created: %%CREATION_DATE%%` при каждом создании сущности заполняй её текущей датой.
 
-if [ -f "$FILE" ]; then
-  echo "❌ Integration $NAME already exists"
-  exit 1
-fi
-
-cat > "$FILE" <<EOF
----
-title: "$NAME"
-status: draft
-created: $(date +%Y-%m-%d)
-tags: []
----
-
-TODO: опиши интеграцию
-EOF
-
-echo "✅ Created $FILE"
-echo "→ Зарегистрируй в INTEGRATIONS_INDEX.md"
-```
+Следующие интеграции создавай через этот Creator: он читает Index и Architecture,
+проверяет дубликаты, создаёт файл сущности и регистрирует его в Index.
+Bash-скрипт может быть только необязательным дополнением вне плагина;
+обязательный `creator/SKILL.md` он не заменяет.
 
 Готово. Теперь у Integrations есть INDEX, ARCHITECTURE, файлы и Creator.
 Следующая интеграция появится за 30 секунд.

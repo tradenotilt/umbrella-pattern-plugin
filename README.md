@@ -61,15 +61,20 @@ umbrella-pattern/
 
 Плагин создаёт Creator только как навык агента в `creator/SKILL.md`.
 CLI-скрипты и Makefile-таргеты из справочных материалов не создаются и не запускаются.
-В quickstart вместо bash-примера шага 6 используется обязательный creator skill;
-его подготовка описана в `skills/umbrella-pattern/SKILL.md`.
+В шаге 6 quickstart описано создание обязательного Creator по шаблону
+`references/templates/creator-skill/SKILL.md.tpl`.
 
 ## Установка
 
 ```bash
-iva plugin add <owner>/<repo>          # из репозитория автора
-iva plugin add smixs/iva-plugins/umbrella-pattern   # из каталога, когда появится в списке
-iva plugin add ./umbrella-pattern      # из папки на этой машине
+iva plugin add umbrella-pattern        # основной способ: из каталога
+```
+
+Альтернативы — репозиторий автора или локальная папка:
+
+```bash
+iva plugin add tradenotilt/umbrella-pattern-plugin
+iva plugin add ./umbrella-pattern
 ```
 
 Кода в плагине нет: ставится без подтверждения, без сборки и без рестарта,

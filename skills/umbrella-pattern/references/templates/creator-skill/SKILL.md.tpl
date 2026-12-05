@@ -21,10 +21,12 @@ description: >-
 
 ## Basic info
 
+`%%topic_dir%%` — папка документов зонтика, `%%entity_dir%%` — папка сущностей; оба пути подставляются целиком, со слэшем на конце.
+
 | Параметр | Значение |
 |----------|----------|
-| INDEX | `%%entity_dir%%%%ENTITY_NAME_UPPER%%_INDEX.md` |
-| ARCHITECTURE | `%%entity_dir%%%%ENTITY_NAME_UPPER%%_ARCHITECTURE.md` |
+| INDEX | `%%topic_dir%%%%ENTITY_NAME_UPPER%%_INDEX.md` |
+| ARCHITECTURE | `%%topic_dir%%%%ENTITY_NAME_UPPER%%_ARCHITECTURE.md` |
 | Сущности | `%%entity_dir%%` |
 
 ## Алгоритм
@@ -36,8 +38,8 @@ description: >-
 
 ### 2. Проверь дубликаты
 
-Прочитай `%%entity_dir%%%%ENTITY_NAME_UPPER%%_INDEX.md`.
-Прочитай %%ENTITY_NAME_UPPER%%_ARCHITECTURE.md — обязательные поля и границы.
+Прочитай `%%topic_dir%%%%ENTITY_NAME_UPPER%%_INDEX.md`.
+Прочитай `%%topic_dir%%%%ENTITY_NAME_UPPER%%_ARCHITECTURE.md` — обязательные поля и границы.
 Если сущность с таким именем уже есть — скажи пользователю, не дублируй.
 
 ### 3. Создай файл
@@ -55,11 +57,16 @@ TODO: опиши %%entity_name%%
 
 Сохрани как `%%entity_dir%%<slug>.md`
 
-### 4. Зарегистрируй в INDEX.md
+### 4. Проставь дату создания
+
+В frontmatter новой сущности проставь `created: %%CREATION_DATE%%`,
+подставив текущую дату создания этой сущности в формате `YYYY-MM-DD`.
+
+### 5. Зарегистрируй в INDEX.md
 
 Добавь строку в таблицу. Соблюдай формат.
 
-### 5. Финал
+### 6. Финал
 
 Сообщи пользователю:
 ✅ %%EntityName%% `<имя>` создан. Файл: `%%entity_dir%%<slug>.md`
