@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "umbrella-pattern",
+  "version": "0.1.0",
+  "description": "Umbrella Pattern: Index, Architecture and Creator for one type of entity, so a growing system stays uniform."
+}
